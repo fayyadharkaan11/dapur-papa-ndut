@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dapur Papa Ndut | Cheesecuit, Chicken Crumble & Catering</title>
+    <!-- Google Fonts: Montserrat (Display) & Poppins (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar (Tetap Muncul & Bisa Digeser di HP) -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <!-- Hapus tanda komentar di bawah jika file logo.png sudah ada di folder yang sama -->
+            <!-- <img src="logo.png" alt="Logo Dapur Papa Ndut" class="logo-img"> -->
+            <div class="logo-text">DAPUR PAPA NDUT</div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#catering">Catering</a></li>
+            <li><a href="#ulasan">Ulasan</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#saran">Kotak Saran</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="beranda">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+            <h1>CEMILAN GURIH & DESSERT LUMER</h1>
+            <p>Nikmati kerenyahan Chicken Crumble dan lembutnya Cheesecuit 6 varian rasa yang dibuat segar setiap hari dari dapur kami.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">LIHAT MENU KAMI</a>
+                <a href="#catering" class="btn-secondary">INFO CATERING</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section class="section bg-cream" id="menu">
+        <h2 class="section-title">MENU FAVORIT</h2>
+        
+        <!-- Kategori: Sweet -->
+        <h3 class="category-title">DESSERT LUMER</h3>
+        <div class="menu-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cheesecuit Lumer">
+                <div class="card-content">
+                    <h4>CHEESECUIT LUMER</h4>
+                    <p>Paduan krim keju lumer, whip cream lembut, dan lapisan biskuit renyah dengan 6 pilihan rasa favorit:</p>
+                    
+                    <div class="flavor-tags">
+                        <span class="flavor-pill">Oreo</span>
+                        <span class="flavor-pill">Coklat</span>
+                        <span class="flavor-pill">Strawberry</span>
+                        <span class="flavor-pill">Blueberry</span>
+                        <span class="flavor-pill">Fullcheeze</span>
+                        <span class="flavor-pill">Matcha</span>
+                    </div>
+
+                    <div class="option-selector">
+                        <label for="varian-cheesecuit">Pilih Varian Rasa:</label>
+                        <select id="varian-cheesecuit" class="form-select">
+                            <option value="Oreo">Oreo</option>
+                            <option value="Coklat">Coklat</option>
+                            <option value="Strawberry">Strawberry</option>
+                            <option value="Blueberry">Blueberry</option>
+                            <option value="Fullcheeze">Fullcheeze</option>
+                            <option value="Matcha">Matcha</option>
+                            <option value="Campur / Mix Beberapa Rasa">Campur / Mix Beberapa Rasa</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-wrapper">
+                        <label for="qty-cheesecuit">Jumlah Pesanan (Cup):</label>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="ubahQty('qty-cheesecuit', -1)" aria-label="Kurangi jumlah">-</button>
+                            <input type="number" inputmode="numeric" pattern="[0-9]*" id="qty-cheesecuit" class="qty-input" value="1" min="1" onchange="validasiQty(this)">
+                            <button type="button" class="qty-btn" onclick="ubahQty('qty-cheesecuit', 1)" aria-label="Tambah jumlah">+</button>
+                        </div>
+                    </div>
+
+                    <span class="price">Rp 15.000 <small>/ cup</small></span>
+                    <button class="btn-order" onclick="pesanCheesecuit()">PESAN SEKARANG</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kategori: Savory -->
+        <h3 class="category-title">SAVORY & GURIH</h3>
+        <div class="menu-grid">
+            <!-- Chicken Crumble -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Chicken Crumble">
+                <div class="card-content">
+                    <h4>CHICKEN CRUMBLE</h4>
+                    <p>Ayam fillet tebal berbalut bubble crumb super renyah, gurih meresap, lengkap dengan pilihan pendamping & saus spesial:</p>
+                    
+                    <div class="flavor-tags">
+                        <span class="flavor-pill">Nasi</span>
+                        <span class="flavor-pill">Kentang Goreng</span>
+                        <span class="flavor-pill">Mie Goreng</span>
+                    </div>
+
+                    <div class="option-selector">
+                        <label for="pendamping-crumble">Pilih Pendamping:</label>
+                        <select id="pendamping-crumble" class="form-select">
+                            <option value="Nasi">Nasi</option>
+                            <option value="Kentang Goreng">Kentang Goreng</option>
+                            <option value="Mie Goreng">Mie Goreng</option>
+                        </select>
+                    </div>
+
+                    <div class="qty-wrapper">
+                        <label for="qty-crumble">Jumlah Pesanan (Pcs):</label>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="ubahQty('qty-crumble', -1)" aria-label="Kurangi jumlah">-</button>
+                            <input type="number" inputmode="numeric" pattern="[0-9]*" id="qty-crumble" class="qty-input" value="1" min="1" onchange="validasiQty(this)">
+                            <button type="button" class="qty-btn" onclick="ubahQty('qty-crumble', 1)" aria-label="Tambah jumlah">+</button>
+                        </div>
+                    </div>
+
+                    <span class="price">Rp 17.000 <small>/ pcs</small></span>
+                    <button class="btn-order" onclick="pesanCrumble()">PESAN SEKARANG</button>
+                </div>
+            </div>
+
+            <!-- Best Value / Frozen Pack -->
+            <div class="card highlight-card">
+                <div class="badge">BEST VALUE!</div>
+                <img src="https://images.unsplash.com/photo-1562967914-01efa7e87832?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Frozen Pack">
+                <div class="card-content">
+                    <h4>FROZEN CRUMBLE (ISI 10)</h4>
+                    <p>Siap stok di kulkas! Ayam par-fried juicy, tinggal masuk air fryer 10 menit. Praktis untuk stok lauk dan bekal harian.</p>
+                    
+                    <div class="qty-wrapper">
+                        <label for="qty-frozen">Jumlah Pesanan (Pack):</label>
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" onclick="ubahQty('qty-frozen', -1)" aria-label="Kurangi jumlah">-</button>
+                            <input type="number" inputmode="numeric" pattern="[0-9]*" id="qty-frozen" class="qty-input" value="1" min="1" onchange="validasiQty(this)">
+                            <button type="button" class="qty-btn" onclick="ubahQty('qty-frozen', 1)" aria-label="Tambah jumlah">+</button>
+                        </div>
+                    </div>
+
+                    <span class="price">Rp 70.000 <small>/ pack</small></span>
+                    <button class="btn-order-alt" onclick="pesanFrozen()">PESAN SEKARANG</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catering Section -->
+    <section class="section bg-navy" id="catering">
+        <div class="catering-box">
+            <span class="catering-badge">OPEN ORDER CATERING</span>
+            <h2 class="section-title text-white">CATERING ACARA & KANTOR</h2>
+            <p class="catering-desc">
+                Butuh konsumsi praktis, enak, dan porsi mengenyangkan untuk <strong>rapat kantor, arisan, ulang tahun, pengajian, atau acara kampus/sekolah</strong>? Dapur Papa Ndut siap melayani pesanan dalam jumlah besar maupun paket <em>snack box</em> dan <em>lunchbox</em> kustom sesuai anggaran acara Anda.
+            </p>
+            <div class="catering-features">
+                <div class="catering-item">
+                    <h4>SNACK BOX RAPAT</h4>
+                    <p>Kombinasi Cheesecuit aneka rasa & kudapan gurih untuk acara kantor.</p>
+                </div>
+                <div class="catering-item">
+                    <h4>PAKET ACARA & KOMUNITAS</h4>
+                    <p>Harga khusus pemesanan partai besar & pengiriman terjadwal tepat waktu.</p>
+                </div>
+            </div>
+            <button class="btn-catering" onclick="pesanCatering()">KONSULTASI CATERING VIA WA</button>
+        </div>
+    </section>
+
+    <!-- Review Section -->
+    <section class="section bg-red" id="ulasan">
+        <h2 class="section-title text-white">KATA MEREKA</h2>
+        <div class="review-grid">
+            <div class="review-card">
+                <p>"Penyelamat bekal anak! Beli yang Frozen Pack Rp 70rb dapet 10 potong gede-gede. Masuk air fryer tetep juicy dan ga gosong."</p>
+                <h5>- Bunda Raffa</h5>
+            </div>
+            <div class="review-card">
+                <p>"Cheesecuitnya enak parah, varian Matcha sama Fullcheeze-nya juara banget. Kejunya berasa dan manisnya pas!"</p>
+                <h5>- Dika, SMAN 8</h5>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section bg-cream" id="faq">
+        <h2 class="section-title">INFO OPERASIONAL</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h4>Berapa lama produk bertahan?</h4>
+                <p>Cheesecuit tahan 3–4 hari di dalam kulkas (chiller). Untuk Frozen Chicken Crumble tahan hingga 1 bulan di dalam freezer.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Bagaimana cara memasak varian Frozen?</h4>
+                <p>Tidak perlu dicairkan. Langsung masukkan ke Air Fryer suhu 180°C selama 8–10 menit, atau goreng di minyak api sedang-kecil hingga keemasan.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Area pengiriman & pemesanan catering ke mana saja?</h4>
+                <p>Melayani pengantaran area Pondok Aren, Cipadu, Tangerang Selatan, hingga Jakarta (COD / Gosend / GrabExpress). Untuk catering acara mohon konfirmasi minimal H-2.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kotak Saran Section -->
+    <section class="section bg-cream border-top-cream" id="saran">
+        <h2 class="section-title">KOTAK SARAN</h2>
+        <p class="section-subtitle">Punya masukan soal rasa, pelayanan, atau ide varian menu baru? Tulis langsung untuk Papa Ndut!</p>
+        
+        <div class="suggestion-container">
+            <form id="form-saran" onsubmit="kirimSaran(event)">
+                <div class="form-group">
+                    <label for="nama-pengirim">Nama Anda (Opsional)</label>
+                    <input type="text" id="nama-pengirim" class="form-input" placeholder="Contoh: Rina / Pelanggan Setia">
+                </div>
+
+                <div class="form-group">
+                    <label for="kategori-saran">Kategori Masukan</label>
+                    <select id="kategori-saran" class="form-select">
+                        <option value="Saran Rasa & Kualitas Produk">Saran Rasa & Kualitas Produk</option>
+                        <option value="Request Varian / Menu Baru">Request Varian / Menu Baru</option>
+                        <option value="Pelayanan & Pengiriman">Pelayanan & Pengiriman</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="isi-saran">Isi Saran / Masukan *</label>
+                    <textarea id="isi-saran" rows="4" class="form-textarea" placeholder="Tulis kritik, saran, atau ide menu baru di sini..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-order">KIRIM SARAN KE PAPA NDUT</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Dapur Papa Ndut. Dibuat dengan 💛 di Tangerang Selatan.</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" class="float-wa" onclick="pesanTanya(event)" id="wa-float" aria-label="Chat WhatsApp">
+        <svg viewBox="0 0 32 32" width="35" height="35"><path fill="#fff" d="M16 2a13 13 0 0 0-11 20l-2 5 5-2a13 13 0 1 0 8-23zm0 2a11 11 0 1 1-6 20l-3 1 1-3a11 11 0 1 1 8-18zm-4 5a1 1 0 0 0-1 1c0 1 0 3 2 6s4 6 7 7c1 0 2 0 3-1l1-1a1 1 0 0 0 0-2l-2-1a1 1 0 0 0-1 0l-1 1c-1 0-3-1-4-2s-2-3-2-4l1-1a1 1 0 0 0 0-1l-1-2h-1z"/></svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
